@@ -21,6 +21,7 @@
 5. `/analyze-week <주차> <분석 주제>` - 특정 주제 포커스 분석 → `output/week-NN/topic-*.md` 생성
    - 예: `/analyze-week 2 자동차 움직임 테스트 방식 비교`
    - 예: `/analyze-week 3 예외 처리 패턴 분석`
+6. `/analyze-week <주차> 리뷰 정리` - 리뷰 코멘트 요약 + 링크 정리 → `output/week-NN/review-summary.md` 생성
 
 ## 관례
 

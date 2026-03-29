@@ -7,6 +7,7 @@
 - **PR 수집** (`/collect-prs`) — GitHub PR의 코드 diff와 리뷰 코멘트를 JSON으로 수집
 - **PR 분석** (`/analyze-week`) — 수집된 데이터를 분석하여 수업 자료(lesson.md) 생성
 - **주제별 분석** — 특정 주제에 포커스한 심화 분석 가능
+- **리뷰 정리** — 리뷰 코멘트를 주제별로 요약하고 링크 포함
 
 ## 사전 요구사항
 
@@ -30,6 +31,9 @@ claude
 
 # 5. (선택) 특정 주제 심화 분석
 /analyze-week 1 예외 처리 패턴 분석
+
+# 6. (선택) 리뷰 코멘트 요약 + 링크 정리
+/analyze-week 1 리뷰 정리
 ```
 
 수집은 1회만 하면 되고, 분석은 여러 번 반복 가능합니다.
@@ -50,7 +54,8 @@ claude
 │   ├── prs/
 │   └── review-comments/
 └── output/week-NN/                    # 생성된 수업 자료 (gitignore)
-    └── lesson.md
+    ├── lesson.md
+    └── review-summary.md
 ```
 
 ## 커스터마이징
