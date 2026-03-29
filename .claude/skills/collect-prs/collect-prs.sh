@@ -42,7 +42,7 @@ for PR_NUM in $PR_NUMBERS; do
   # 1. PR 메타데이터 (댓글, 리뷰 포함)
   if gh pr view "$PR_NUM" -R "$REPO" \
     --json number,title,author,body,comments,reviews,files,additions,deletions,createdAt,state,headRefName \
-    > "$WEEK_DIR/prs/pr-${PR_NUM}.json" 2>/dev/null; then
+    2>/dev/null | jq . > "$WEEK_DIR/prs/pr-${PR_NUM}.json"; then
     echo "  [OK] 메타데이터"
   else
     echo "  [FAIL] 메타데이터 수집 실패"
