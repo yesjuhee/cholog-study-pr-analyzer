@@ -1,0 +1,28 @@
+# 초록 스터디 PR 분석 도구
+
+## 프로젝트 목적
+초록 스터디에서 매주 제출되는 PR(코드 diff + 리뷰 코멘트)을 자동 수집하고, 분석하여 수업 자료를 생성하는 도구.
+
+## 디렉토리 구조
+- `config/` - 설정 템플릿
+- `.claude/skills/collect-prs/` - PR 수집 skill (스크립트 포함)
+- `.claude/skills/analyze-week/` - PR 분석 skill (템플릿 포함)
+- `data/week-NN/` - 주차별 수집 데이터 (config.json, prs/, review-comments/)
+- `output/week-NN/` - 생성된 수업 자료
+
+## 사용법
+1. `/collect-prs <주차>` - PR 데이터 수집 (처음 실행 시 repo, PR 번호 등 설정)
+2. `data/week-NN/mission.md` 작성 - 미션 요구사항 직접 기록
+3. `data/week-NN/lesson-notes.md` 작성 (선택) - 기존 수업 자료/노트
+4. `/analyze-week <주차>` - 수집 데이터 분석 → `output/week-NN/lesson.md` 생성
+5. `/analyze-week <주차> <분석 주제>` - 특정 주제 포커스 분석 → `output/week-NN/topic-*.md` 생성
+   - 예: `/analyze-week 2 자동차 움직임 테스트 방식 비교`
+   - 예: `/analyze-week 3 예외 처리 패턴 분석`
+
+## 관례
+- 수업 자료(`lesson.md`)는 **한국어**로 작성
+- 수집과 분석은 분리: 수집 1회 후 분석 여러 번 가능
+- PR 데이터는 JSON + diff 원본으로 저장
+
+## 스터디원 목록
+(유저가 직접 추가 예정)
