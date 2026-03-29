@@ -63,8 +63,9 @@ for PR_NUM in $PR_NUMBERS; do
   # 3. 인라인 리뷰 코멘트 (REST API)
   OWNER=$(echo "$REPO" | cut -d'/' -f1)
   REPO_NAME=$(echo "$REPO" | cut -d'/' -f2)
-  if gh api "repos/${OWNER}/${REPO_NAME}/pulls/${PR_NUM}/comments" --paginate \
-    > "$WEEK_DIR/review-comments/pr-${PR_NUM}-comments.json" 2>/dev/null; then
+  if gh api "repos/${OWNER}/${REPO_NAME}/pulls/${PR_NUM}/comments" --paginate 2>/dev/null \
+    | jq '[.[] | {body, path, diff_hunk, user: .user.login, line, original_line, created_at}]' \
+    > "$WEEK_DIR/review-comments/pr-${PR_NUM}-comments.json"; then
     COMMENT_COUNT=$(jq 'length' "$WEEK_DIR/review-comments/pr-${PR_NUM}-comments.json")
     echo "  [OK] 인라인 리뷰 코멘트 (${COMMENT_COUNT}개)"
   else
