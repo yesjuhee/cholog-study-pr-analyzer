@@ -64,7 +64,7 @@ for PR_NUM in $PR_NUMBERS; do
   OWNER=$(echo "$REPO" | cut -d'/' -f1)
   REPO_NAME=$(echo "$REPO" | cut -d'/' -f2)
   if gh api "repos/${OWNER}/${REPO_NAME}/pulls/${PR_NUM}/comments" --paginate 2>/dev/null \
-    | jq '[.[] | {body, path, diff_hunk, user: .user.login, html_url, line, original_line, created_at}]' \
+    | jq -s '[.[][] | {body, path, diff_hunk, user: .user.login, html_url, line, original_line, created_at}]' \
     > "$WEEK_DIR/review-comments/pr-${PR_NUM}-comments.json"; then
     COMMENT_COUNT=$(jq 'length' "$WEEK_DIR/review-comments/pr-${PR_NUM}-comments.json")
     echo "  [OK] 인라인 리뷰 코멘트 (${COMMENT_COUNT}개)"

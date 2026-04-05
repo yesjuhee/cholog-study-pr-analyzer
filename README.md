@@ -5,9 +5,9 @@
 ## 주요 기능
 
 - **PR 수집** (`/collect-prs`) — GitHub PR의 코드 diff와 리뷰 코멘트를 JSON으로 수집
-- **PR 분석** (`/analyze-week`) — 수집된 데이터를 분석하여 수업 자료(lesson.md) 생성
-- **주제별 분석** — 특정 주제에 포커스한 심화 분석 가능
-- **리뷰 정리** — 리뷰 코멘트를 주제별로 요약하고 링크 포함
+- **전체 분석** (`/analyze-week`) — 수집된 데이터를 분석하여 수업 자료(lesson.md) 생성
+- **리뷰 정리** (`/summarize-reviews`) — 리뷰 코멘트를 주제별로 요약하고 링크 포함
+- **주제별 분석** (`/analyze-topic`) — 특정 주제에 포커스한 심화 분석
 
 ## 사전 요구사항
 
@@ -29,11 +29,11 @@ claude
 # 4. 수업 자료 생성
 /analyze-week 1
 
-# 5. (선택) 특정 주제 심화 분석
-/analyze-week 1 예외 처리 패턴 분석
+# 5. (선택) 리뷰 코멘트 요약 정리
+/summarize-reviews 1
 
-# 6. (선택) 리뷰 코멘트 요약 + 링크 정리
-/analyze-week 1 리뷰 정리
+# 6. (선택) 특정 주제 심화 분석
+/analyze-topic 1 예외 처리 패턴 분석
 ```
 
 수집은 1회만 하면 되고, 분석은 여러 번 반복 가능합니다.
@@ -47,7 +47,9 @@ claude
 │   └── week-template.json             # 주차별 설정 템플릿
 ├── .claude/skills/
 │   ├── collect-prs/                   # PR 수집 skill
-│   └── analyze-week/                  # PR 분석 skill
+│   ├── analyze-week/                  # 전체 수업 자료 분석 skill
+│   ├── summarize-reviews/             # 리뷰 요약 정리 skill
+│   └── analyze-topic/                 # 주제별 포커스 분석 skill
 ├── data/week-NN/                      # 수집 데이터 (gitignore)
 │   ├── config.json
 │   ├── mission.md
@@ -55,11 +57,12 @@ claude
 │   └── review-comments/
 └── output/week-NN/                    # 생성된 수업 자료 (gitignore)
     ├── lesson.md
-    └── review-summary.md
+    ├── review-summary.md
+    └── topic-*.md
 ```
 
 ## 커스터마이징
 
-- `CLAUDE.md`의 **스터디원 목록** 섹션에 참여자를 추가하면 분석 시 활용됩니다.
 - `config/week-template.json`을 수정하여 수집 설정을 조정할 수 있습니다.
 - `.claude/skills/analyze-week/lesson-template.md`에서 수업 자료 템플릿을 변경할 수 있습니다.
+- `.claude/skills/summarize-reviews/review-summary-template.md`에서 리뷰 요약 템플릿을 변경할 수 있습니다.

@@ -8,7 +8,9 @@
 
 - `config/` - 설정 템플릿
 - `.claude/skills/collect-prs/` - PR 수집 skill (스크립트 포함)
-- `.claude/skills/analyze-week/` - PR 분석 skill (템플릿 포함)
+- `.claude/skills/analyze-week/` - 전체 수업 자료 분석 skill
+- `.claude/skills/summarize-reviews/` - 리뷰 요약 정리 skill
+- `.claude/skills/analyze-topic/` - 주제별 포커스 분석 skill
 - `data/week-NN/` - 주차별 수집 데이터 (config.json, prs/, review-comments/)
 - `output/week-NN/` - 생성된 수업 자료
 
@@ -17,18 +19,15 @@
 1. `/collect-prs <주차>` - PR 데이터 수집 (처음 실행 시 repo, PR 번호 등 설정)
 2. `data/week-NN/mission.md` 작성 - 미션 요구사항 직접 기록
 3. `data/week-NN/lesson-notes.md` 작성 (선택) - 기존 수업 자료/노트
-4. `/analyze-week <주차>` - 수집 데이터 분석 → `output/week-NN/lesson.md` 생성
-5. `/analyze-week <주차> <분석 주제>` - 특정 주제 포커스 분석 → `output/week-NN/topic-*.md` 생성
-   - 예: `/analyze-week 2 자동차 움직임 테스트 방식 비교`
-   - 예: `/analyze-week 3 예외 처리 패턴 분석`
-6. `/analyze-week <주차> 리뷰 정리` - 리뷰 코멘트 요약 + 링크 정리 → `output/week-NN/review-summary.md` 생성
+4. `/analyze-week <주차>` - 전체 수업 자료 분석 → `output/week-NN/lesson.md` 생성
+5. `/summarize-reviews <주차>` - 리뷰 코멘트 주제별 요약 정리 → `output/week-NN/review-summary.md` 생성
+6. `/analyze-topic <주차> <분석 주제>` - 특정 주제 포커스 분석 → `output/week-NN/topic-*.md` 생성
+   - 예: `/analyze-topic 2 자동차 움직임 테스트 방식 비교`
+   - 예: `/analyze-topic 3 예외 처리 패턴 분석`
 
 ## 관례
 
 - 수업 자료(`lesson.md`)는 **한국어**로 작성
 - 수집과 분석은 분리: 수집 1회 후 분석 여러 번 가능
 - PR 데이터는 JSON + diff 원본으로 저장
-
-## 스터디원 목록
-
-(유저가 직접 추가 예정)
+- 기능 변경 시 README.md도 함께 업데이트 필요 여부를 검토
