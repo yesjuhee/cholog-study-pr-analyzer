@@ -30,7 +30,12 @@ argument-hint: <주차번호>
    - **접근법 비교**: 같은 문제를 다르게 풀어낸 방식 비교
    - **논의 주제**: 스터디에서 함께 이야기할 만한 주제
 
-4. `${CLAUDE_SKILL_DIR}/lesson-template.md`의 형식을 참조하여 `output/week-{NN}/lesson.md`에 한국어로 작성
+4. 출력 파일명 결정:
+   - `output/week-{NN}/` 디렉토리에서 `lesson*.md` 패턴으로 기존 파일 확인 (Glob 사용)
+   - 기존 파일이 없으면 → `lesson.md`
+   - 기존 파일이 있으면 → 가장 큰 번호 + 1 (예: `lesson.md`만 있으면 `lesson-2.md`, `lesson-3.md`까지 있으면 `lesson-4.md`)
+
+5. `${CLAUDE_SKILL_DIR}/lesson-template.md`의 형식을 참조하여 결정된 파일명으로 한국어로 작성
 
 ## 주의사항
 

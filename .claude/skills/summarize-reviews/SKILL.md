@@ -31,7 +31,12 @@ argument-hint: <주차번호>
      - PR작성자: PR 메타데이터의 `author.login` 필드
      - html_url: 코멘트의 `html_url` 필드 (raw URL 그대로, 마크다운 링크 사용 금지)
 
-4. `${CLAUDE_SKILL_DIR}/review-summary-template.md`의 형식을 참조하여 `output/week-{NN}/review-summary.md`에 한국어로 작성
+4. 출력 파일명 결정:
+   - `output/week-{NN}/` 디렉토리에서 `review-summary*.md` 패턴으로 기존 파일 확인 (Glob 사용)
+   - 기존 파일이 없으면 → `review-summary.md`
+   - 기존 파일이 있으면 → 가장 큰 번호 + 1 (예: `review-summary.md`만 있으면 `review-summary-2.md`, `review-summary-3.md`까지 있으면 `review-summary-4.md`)
+
+5. `${CLAUDE_SKILL_DIR}/review-summary-template.md`의 형식을 참조하여 결정된 파일명으로 한국어로 작성
 
 ## 주의사항
 

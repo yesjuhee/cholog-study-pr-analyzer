@@ -38,8 +38,11 @@ argument-hint: <주차번호> <분석 주제>
 
 4. 출력:
    - 별도 템플릿 없이 주제에 맞게 자유롭게 구성
-   - 출력 파일: `output/week-{NN}/topic-{주제를 영문 slug로 변환}.md`
-     - slug 예: "자동차 움직임 테스트 방식 비교" → `topic-car-movement-testing.md`
+   - slug 결정: 주제를 영문 slug로 변환 (예: "자동차 움직임 테스트 방식 비교" → `car-movement-testing`)
+   - 출력 파일명 결정:
+     - `output/week-{NN}/` 디렉토리에서 `topic-{slug}*.md` 패턴으로 기존 파일 확인 (Glob 사용)
+     - 기존 파일이 없으면 → `topic-{slug}.md`
+     - 기존 파일이 있으면 → 가장 큰 번호 + 1 (예: `topic-{slug}.md`만 있으면 `topic-{slug}-2.md`)
 
 ## 주의사항
 

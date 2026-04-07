@@ -26,17 +26,21 @@ claude
 # 3. 미션 요구사항 직접 작성
 #    data/week-01/mission.md 편집
 
-# 4. 수업 자료 생성
+# 4. (선택) 기존 수업 자료/노트 추가
+#    data/week-01/lesson-notes.md 편집
+
+# 5. 수업 자료 생성
 /analyze-week 1
 
-# 5. (선택) 리뷰 코멘트 요약 정리
+# 6. (선택) 리뷰 코멘트 요약 정리
 /summarize-reviews 1
 
-# 6. (선택) 특정 주제 심화 분석
+# 7. (선택) 특정 주제 심화 분석
 /analyze-topic 1 예외 처리 패턴 분석
 ```
 
 수집은 1회만 하면 되고, 분석은 여러 번 반복 가능합니다.
+분석 재실행 시 기존 파일을 덮어쓰지 않고 넘버링하여 새 파일을 생성합니다 (예: `lesson.md` → `lesson-2.md` → `lesson-3.md`).
 
 ## 디렉토리 구조
 
@@ -53,6 +57,7 @@ claude
 ├── data/week-NN/                      # 수집 데이터 (gitignore)
 │   ├── config.json
 │   ├── mission.md
+│   ├── lesson-notes.md            # (선택) 기존 수업 자료/노트
 │   ├── prs/
 │   └── review-comments/
 └── output/week-NN/                    # 생성된 수업 자료 (gitignore)
