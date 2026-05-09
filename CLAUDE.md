@@ -6,11 +6,12 @@
 
 ## 디렉토리 구조
 
-- `config/` - 설정 템플릿
+- `config/` - 설정 템플릿 (`week-template.json`, `members.json` — GitHub login → 한국어 이름 매핑)
 - `.claude/skills/collect-prs/` - PR 수집 skill (스크립트 포함)
 - `.claude/skills/analyze-week/` - 전체 수업 자료 분석 skill
 - `.claude/skills/summarize-reviews/` - 리뷰 요약 정리 skill
 - `.claude/skills/analyze-topic/` - 주제별 포커스 분석 skill
+- `.claude/skills/sync-members/` - 멤버 매핑 동기화 skill (분석 스킬에서 자동 호출)
 - `data/week-NN/` - 주차별 수집 데이터 (config.json, prs/, review-comments/)
 - `output/week-NN/` - 생성된 수업 자료
 
@@ -31,4 +32,5 @@
 - 수집과 분석은 분리: 수집 1회 후 분석 여러 번 가능
 - PR 데이터는 JSON + diff 원본으로 저장
 - 분석 스킬 재실행 시 기존 파일을 덮어쓰지 않고 넘버링하여 새 파일 생성 (예: `lesson.md` → `lesson-2.md` → `lesson-3.md`)
+- 분석 스킬은 출력에서 GitHub login 대신 `config/members.json`에 매핑된 한국어 이름을 사용. 첫 단계에서 sync-members가 자동 실행되어 누락된 매핑을 사용자에게 묻고 갱신 (수집 스킬은 매핑을 건드리지 않음)
 - 기능 변경 시 README.md도 함께 업데이트 필요 여부를 검토

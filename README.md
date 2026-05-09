@@ -13,6 +13,7 @@
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (CLI)
 - [GitHub CLI](https://cli.github.com/) (`gh`) — 인증 완료 상태
+- `python3` — 멤버 매핑 동기화 스크립트가 사용
 
 ## 사용법
 
@@ -48,12 +49,14 @@ claude
 .
 ├── CLAUDE.md                          # 프로젝트 설정
 ├── config/
-│   └── week-template.json             # 주차별 설정 템플릿
+│   ├── week-template.json             # 주차별 설정 템플릿
+│   └── members.json                   # GitHub login → 한국어 이름 매핑
 ├── .claude/skills/
 │   ├── collect-prs/                   # PR 수집 skill
 │   ├── analyze-week/                  # 전체 수업 자료 분석 skill
 │   ├── summarize-reviews/             # 리뷰 요약 정리 skill
-│   └── analyze-topic/                 # 주제별 포커스 분석 skill
+│   ├── analyze-topic/                 # 주제별 포커스 분석 skill
+│   └── sync-members/                  # 멤버 매핑 동기화 skill (분석 스킬에서 자동 호출)
 ├── data/week-NN/                      # 수집 데이터 (gitignore)
 │   ├── config.json
 │   ├── mission.md
@@ -69,5 +72,6 @@ claude
 ## 커스터마이징
 
 - `config/week-template.json`을 수정하여 수집 설정을 조정할 수 있습니다.
+- `config/members.json`에서 GitHub 닉네임 ↔ 한국어 이름 매핑을 관리합니다. 분석 스킬(`/analyze-week`, `/summarize-reviews`, `/analyze-topic`) 실행 시 매핑되지 않은 멤버가 있으면 한국어 이름을 자동으로 물어보고 파일을 갱신합니다.
 - `.claude/skills/analyze-week/lesson-template.md`에서 수업 자료 템플릿을 변경할 수 있습니다.
 - `.claude/skills/summarize-reviews/review-summary-template.md`에서 리뷰 요약 템플릿을 변경할 수 있습니다.

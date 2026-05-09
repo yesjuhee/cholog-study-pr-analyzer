@@ -2,7 +2,7 @@
 name: analyze-topic
 description: 특정 주제에 포커스한 심화 분석을 수행합니다
 disable-model-invocation: true
-allowed-tools: Read, Write, Glob, Grep
+allowed-tools: Read, Write, Glob, Grep, Bash, AskUserQuestion
 argument-hint: <주차번호> <분석 주제>
 ---
 
@@ -29,14 +29,20 @@ argument-hint: <주차번호> <분석 주제>
    - `data/week-{NN}/prs/pr-*.json` - 모든 PR 메타데이터
    - `data/week-{NN}/prs/pr-*.diff` - 모든 PR diff
    - `data/week-{NN}/review-comments/pr-*-comments.json` - 모든 리뷰 코멘트
+   - `config/members.json` - GitHub login → 한국어 이름 매핑
 
-3. 분석 방법:
+3. 멤버 매핑 동기화:
+   - `.claude/skills/sync-members/SKILL.md` 절차에 따라 매핑을 갱신
+   - 핵심: `bash .claude/skills/sync-members/sync-members.sh <주차번호>`로 누락 login 배열을 받음 → 빈 배열이면 즉시 통과 / 누락이 있으면 각각 AskUserQuestion으로 한국어 이름을 묻고 ("건너뛰기" 옵션 포함) `config/members.json`에 누적 저장
+   - 갱신된 `config/members.json`을 다시 Read해서 분석에 사용
+
+4. 분석 방법:
    - 각 PR에서 해당 주제와 관련된 코드 부분을 추출
    - PR간 접근법을 비교하고 장단점을 분석
    - 개선 방안이나 베스트 프랙티스를 제시
    - 관련 리뷰 코멘트가 있으면 함께 정리
 
-4. 출력:
+5. 출력:
    - 별도 템플릿 없이 주제에 맞게 자유롭게 구성
    - slug 결정: 주제를 영문 slug로 변환 (예: "자동차 움직임 테스트 방식 비교" → `car-movement-testing`)
    - 출력 파일명 결정:
@@ -47,6 +53,7 @@ argument-hint: <주차번호> <분석 주제>
 ## 주의사항
 
 - 수업 자료는 반드시 **한국어**로 작성
-- 코드 예시는 실제 PR에서 발췌 (작성자 이름 포함)
+- 코드 예시는 실제 PR에서 발췌하고, 작성자는 `config/members.json` 매핑된 한국어 이름으로 표기
+- 사용자가 "건너뛰기"한 GitHub login은 `@<login>` 형식으로 fallback (예: `@hojunYang`)
 - 리뷰 코멘트를 인용할 때 GitHub URL은 raw URL로 표시 (마크다운 `[text](url)` 형식 사용 금지)
-  - 예: `리뷰어 → PR작성자 (PR #번호): https://github.com/org/repo/pull/123#discussion_r456`
+  - 예: `예주희 → 양호준 (PR #123): https://github.com/org/repo/pull/123#discussion_r456`
